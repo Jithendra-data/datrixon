@@ -1,0 +1,2 @@
+CREATE TABLE billing_checkout_requests (tenant_id uuid PRIMARY KEY REFERENCES organizations(id) ON DELETE CASCADE, request_key uuid NOT NULL UNIQUE, plan text NOT NULL CHECK(plan IN ('team','business')), checkout_id text, checkout_url text, state text NOT NULL DEFAULT 'pending', created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE subscriptions ADD COLUMN provider_event_created bigint NOT NULL DEFAULT 0;

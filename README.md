@@ -1,5 +1,7 @@
 # Datrixon
 
+> **Datrixon 3 development branch:** the new server-backed platform, fresh-start instructions, research, validation and production-readiness gates are in **[platform/README.md](platform/README.md)**. The original ERP v2 implementation and its documentation below are retained. This branch has not been published or deployed as a replacement for the stable release.
+
 ## Governed ERP Intelligence
 
 Datrixon demonstrates how ERP data becomes trusted analytics and governed analytical answers by validating, reconciling, defining, tracing, and controlling information before publication or use.

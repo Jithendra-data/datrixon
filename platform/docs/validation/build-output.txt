@@ -1,0 +1,14 @@
+
+> @datrixon/platform@3.0.0-alpha.1 build
+> tsx scripts/openapi.ts && tsc --noEmit && tsc -p tsconfig.server.json && node scripts/build-assets.mjs && vite build
+
+OpenAPI specification generated for 51 paths.
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1579 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                   0.51 kB │ gzip:  0.34 kB
+dist/client/assets/index-CkOrYMlp.css   31.17 kB │ gzip:  7.31 kB
+dist/client/assets/index-C0E9EE3A.js   295.12 kB │ gzip: 90.68 kB
+✓ built in 28.24s

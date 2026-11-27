@@ -1,0 +1,8 @@
+{$DATRIXON_HOSTNAME} {
+  encode zstd gzip
+  reverse_proxy app:4310
+  log {
+    output stdout
+    format json
+  }
+}

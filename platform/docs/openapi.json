@@ -1,0 +1,4544 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Datrixon 3 operational API",
+    "version": "3.0.0-alpha.1",
+    "description": "Bounded, organization-scoped enterprise workflow API. USD cents are integers. Reads are paginated. Mutations require Origin and session CSRF. Role checks and resource ownership are enforced on the server. Provider adapters are not active without credentials."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4310"
+    }
+  ],
+  "paths": {
+    "/api/billing/webhook": {
+      "post": {
+        "summary": "POST /api/billing/webhook",
+        "operationId": "post_api_billing_webhook",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "GET /api/health",
+        "operationId": "get_api_health",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/openapi": {
+      "get": {
+        "summary": "GET /api/openapi",
+        "operationId": "get_api_openapi",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/config": {
+      "get": {
+        "summary": "GET /api/config",
+        "operationId": "get_api_config",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "POST /api/auth/register",
+        "operationId": "post_api_auth_register",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "email": {
+                    "type": "string",
+                    "maxLength": 254,
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 128
+                  },
+                  "organization": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "name",
+                  "email",
+                  "password",
+                  "organization"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "POST /api/auth/login",
+        "operationId": "post_api_auth_login",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/token": {
+      "post": {
+        "summary": "POST /api/auth/token",
+        "operationId": "post_api_auth_token",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset": {
+      "post": {
+        "summary": "POST /api/auth/reset",
+        "operationId": "post_api_auth_reset",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/demo": {
+      "post": {
+        "summary": "POST /api/auth/demo",
+        "operationId": "post_api_auth_demo",
+        "security": [],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dev/mail": {
+      "get": {
+        "summary": "GET /api/dev/mail",
+        "operationId": "get_api_dev_mail",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "summary": "GET /api/me",
+        "operationId": "get_api_me",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "POST /api/logout",
+        "operationId": "post_api_logout",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/persona": {
+      "post": {
+        "summary": "POST /api/demo/persona",
+        "operationId": "post_api_demo_persona",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organizations/switch": {
+      "post": {
+        "summary": "POST /api/organizations/switch",
+        "operationId": "post_api_organizations_switch",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/overview": {
+      "get": {
+        "summary": "GET /api/overview",
+        "operationId": "get_api_overview",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/resources/{resource}": {
+      "get": {
+        "summary": "GET /api/resources/{resource}",
+        "operationId": "get_api_resources__resource_",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      },
+      "post": {
+        "summary": "POST /api/resources/{resource}",
+        "operationId": "post_api_resources__resource_",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/customers"
+                  },
+                  {
+                    "$ref": "#/components/schemas/campaigns"
+                  },
+                  {
+                    "$ref": "#/components/schemas/suppliers"
+                  },
+                  {
+                    "$ref": "#/components/schemas/products"
+                  },
+                  {
+                    "$ref": "#/components/schemas/warehouses"
+                  },
+                  {
+                    "$ref": "#/components/schemas/opportunities"
+                  },
+                  {
+                    "$ref": "#/components/schemas/employees"
+                  },
+                  {
+                    "$ref": "#/components/schemas/tasks"
+                  },
+                  {
+                    "$ref": "#/components/schemas/documents"
+                  },
+                  {
+                    "$ref": "#/components/schemas/support_tickets"
+                  },
+                  {
+                    "$ref": "#/components/schemas/workspaces"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/resources/{resource}/{id}": {
+      "get": {
+        "summary": "GET /api/resources/{resource}/{id}",
+        "operationId": "get_api_resources__resource___id_",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      },
+      "patch": {
+        "summary": "PATCH /api/resources/{resource}/{id}",
+        "operationId": "patch_api_resources__resource___id_",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "stage": {
+                    "type": "string",
+                    "enum": [
+                      "qualified",
+                      "discovery",
+                      "proposal",
+                      "negotiation",
+                      "lost"
+                    ]
+                  },
+                  "next_action": {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "complete",
+                      "planned",
+                      "active",
+                      "open"
+                    ]
+                  },
+                  "close_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                },
+                "required": [
+                  "version"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/customers/{id}/360": {
+      "get": {
+        "summary": "GET /api/customers/{id}/360",
+        "operationId": "get_api_customers__id__360",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/export/{resource}": {
+      "get": {
+        "summary": "GET /api/export/{resource}",
+        "operationId": "get_api_export__resource_",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resource",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/orders": {
+      "post": {
+        "summary": "POST /api/orders",
+        "operationId": "post_api_orders",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "customer_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "opportunity_id": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "campaign_id": {
+                    "default": null,
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "warehouse_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "promised_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "lines": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "product_id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000
+                        }
+                      },
+                      "required": [
+                        "product_id",
+                        "quantity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "customer_id",
+                  "warehouse_id",
+                  "promised_date",
+                  "lines"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/purchases": {
+      "post": {
+        "summary": "POST /api/purchases",
+        "operationId": "post_api_purchases",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "supplier_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "warehouse_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "expected_date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "lines": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "product_id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000
+                        }
+                      },
+                      "required": [
+                        "product_id",
+                        "quantity"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "supplier_id",
+                  "warehouse_id",
+                  "expected_date",
+                  "lines"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/purchases/{id}/receive": {
+      "post": {
+        "summary": "POST /api/purchases/{id}/receive",
+        "operationId": "post_api_purchases__id__receive",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/allocate": {
+      "post": {
+        "summary": "POST /api/orders/{id}/allocate",
+        "operationId": "post_api_orders__id__allocate",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/carrier/rates": {
+      "get": {
+        "summary": "GET /api/carrier/rates",
+        "operationId": "get_api_carrier_rates",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/orders/{id}/ship": {
+      "post": {
+        "summary": "POST /api/orders/{id}/ship",
+        "operationId": "post_api_orders__id__ship",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shipments/{id}/event": {
+      "post": {
+        "summary": "POST /api/shipments/{id}/event",
+        "operationId": "post_api_shipments__id__event",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invoices/{id}/payment": {
+      "post": {
+        "summary": "POST /api/invoices/{id}/payment",
+        "operationId": "post_api_invoices__id__payment",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/returns": {
+      "post": {
+        "summary": "POST /api/returns",
+        "operationId": "post_api_returns",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/activities": {
+      "post": {
+        "summary": "POST /api/activities",
+        "operationId": "post_api_activities",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intelligence/evaluate": {
+      "post": {
+        "summary": "POST /api/intelligence/evaluate",
+        "operationId": "post_api_intelligence_evaluate",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intelligence/ask": {
+      "post": {
+        "summary": "POST /api/intelligence/ask",
+        "operationId": "post_api_intelligence_ask",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "question"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/ai": {
+      "patch": {
+        "summary": "PATCH /api/settings/ai",
+        "operationId": "patch_api_settings_ai",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/usage": {
+      "get": {
+        "summary": "GET /api/settings/usage",
+        "operationId": "get_api_settings_usage",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/recommendations/{id}/action": {
+      "post": {
+        "summary": "POST /api/recommendations/{id}/action",
+        "operationId": "post_api_recommendations__id__action",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/import/customers": {
+      "post": {
+        "summary": "POST /api/import/customers",
+        "operationId": "post_api_import_customers",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "csv",
+                  "source"
+                ],
+                "properties": {
+                  "csv": {
+                    "type": "string",
+                    "maxLength": 500000
+                  },
+                  "source": {
+                    "type": "string",
+                    "maxLength": 100
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integrations": {
+      "get": {
+        "summary": "GET /api/integrations",
+        "operationId": "get_api_integrations",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/integrations/shopify": {
+      "post": {
+        "summary": "POST /api/integrations/shopify",
+        "operationId": "post_api_integrations_shopify",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integrations/{id}/sync": {
+      "post": {
+        "summary": "POST /api/integrations/{id}/sync",
+        "operationId": "post_api_integrations__id__sync",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invitations": {
+      "post": {
+        "summary": "POST /api/invitations",
+        "operationId": "post_api_invitations",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/members": {
+      "get": {
+        "summary": "GET /api/members",
+        "operationId": "get_api_members",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/members/{id}": {
+      "patch": {
+        "summary": "PATCH /api/members/{id}",
+        "operationId": "patch_api_members__id_",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "patch": {
+        "summary": "PATCH /api/settings",
+        "operationId": "patch_api_settings",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notifications/{id}/read": {
+      "post": {
+        "summary": "POST /api/notifications/{id}/read",
+        "operationId": "post_api_notifications__id__read",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/billing/checkout": {
+      "post": {
+        "summary": "POST /api/billing/checkout",
+        "operationId": "post_api_billing_checkout",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/billing/portal": {
+      "post": {
+        "summary": "POST /api/billing/portal",
+        "operationId": "post_api_billing_portal",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/organization": {
+      "delete": {
+        "summary": "DELETE /api/organization",
+        "operationId": "delete_api_organization",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "confirmation"
+                ],
+                "properties": {
+                  "confirmation": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/organizations": {
+      "get": {
+        "summary": "GET /api/admin/organizations",
+        "operationId": "get_api_admin_organizations",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/admin/organizations/{id}/suspension": {
+      "post": {
+        "summary": "POST /api/admin/organizations/{id}/suspension",
+        "operationId": "post_api_admin_organizations__id__suspension",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/support": {
+      "get": {
+        "summary": "GET /api/admin/support",
+        "operationId": "get_api_admin_support",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    },
+    "/api/admin/support/{tenant}/{id}/resolve": {
+      "post": {
+        "summary": "POST /api/admin/support/{tenant}/{id}/resolve",
+        "operationId": "post_api_admin_support__tenant___id__resolve",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tenant",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Origin",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/health": {
+      "get": {
+        "summary": "GET /api/admin/health",
+        "operationId": "get_api_admin_health",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful result; creation operations may return 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or relationships",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign-in required"
+          },
+          "402": {
+            "description": "Inactive trial or subscription"
+          },
+          "403": {
+            "description": "Role, origin or CSRF restriction"
+          },
+          "404": {
+            "description": "Resource absent or outside assigned scope"
+          },
+          "409": {
+            "description": "Version, evidence or state conflict"
+          },
+          "429": {
+            "description": "Request or usage quota exceeded"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "dx_session"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          }
+        }
+      },
+      "customers": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "industry": {
+            "default": "Distribution",
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "segment": {
+            "default": "Growth",
+            "type": "string",
+            "enum": [
+              "Strategic",
+              "Growth",
+              "Core"
+            ]
+          },
+          "credit_limit_cents": {
+            "default": 5000000,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "name",
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "campaigns": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "event",
+              "referral",
+              "organic",
+              "paid"
+            ]
+          },
+          "budget_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "status": {
+            "default": "planned",
+            "type": "string",
+            "enum": [
+              "planned",
+              "active",
+              "complete"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "channel",
+          "budget_cents"
+        ],
+        "additionalProperties": false
+      },
+      "suppliers": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "lead_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "lead_days"
+        ],
+        "additionalProperties": false
+      },
+      "products": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "supplier_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "sku": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{2,40}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "unit_price_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "unit_cost_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "reorder_point": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [
+          "supplier_id",
+          "sku",
+          "name",
+          "unit_price_cents",
+          "unit_cost_cents"
+        ],
+        "additionalProperties": false
+      },
+      "warehouses": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "location": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "name",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "opportunities": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "campaign_id": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000000000
+          },
+          "close_date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "next_action": {
+            "default": "",
+            "type": "string",
+            "maxLength": 500
+          },
+          "stage": {
+            "default": "qualified",
+            "type": "string",
+            "enum": [
+              "qualified",
+              "discovery",
+              "proposal",
+              "negotiation"
+            ]
+          }
+        },
+        "required": [
+          "customer_id",
+          "name",
+          "amount_cents",
+          "close_date"
+        ],
+        "additionalProperties": false
+      },
+      "employees": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "department": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "capacity_hours": {
+            "default": 40,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "name",
+          "department",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "tasks": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "employee_id": {
+            "default": null,
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "estimated_hours": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 80
+          }
+        },
+        "required": [
+          "title",
+          "due_date"
+        ],
+        "additionalProperties": false
+      },
+      "documents": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16000
+          },
+          "classification": {
+            "default": "internal",
+            "type": "string",
+            "enum": [
+              "internal",
+              "finance"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "support_tickets": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "message": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "subject",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "workspaces": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

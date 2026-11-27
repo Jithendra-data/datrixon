@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-11-27T18:48:25.595Z",
+  "environment": "Local Windows development server; embedded PostgreSQL; synthetic 12-customer tenant",
+  "requests": 20,
+  "concurrency": 1,
+  "mean_ms": 257.47,
+  "p50_ms": 187.06,
+  "p95_ms": 575.36,
+  "limitations": "Small synthetic sample, single tenant, warm runtime. Not a throughput, production PostgreSQL or customer SLA benchmark."
+}

@@ -1,0 +1,1 @@
+CREATE TABLE source_observations (tenant_id uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE, dataset text NOT NULL, observed_at timestamptz NOT NULL DEFAULT now(), source text NOT NULL, PRIMARY KEY(tenant_id,dataset));

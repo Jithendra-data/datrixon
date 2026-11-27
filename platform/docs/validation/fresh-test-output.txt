@@ -1,0 +1,49 @@
+
+> @datrixon/platform@3.0.0-alpha.1 test
+> tsx --test --test-concurrency=1 tests/*.test.ts
+
+✔ weighted pipeline rounds the aggregate once and excludes closed deals (19102.2855ms)
+✔ missing required datasets never become a zero-valued grounded answer (1664.2189ms)
+✔ demo personas are isolated simulations and unavailable to real organizations (1205.6109ms)
+✔ successful reset invalidates all other outstanding reset links (648.22ms)
+✔ support resolution requires an explicitly provisioned platform operator (200.7405ms)
+✔ published API inventory describes the executable health and order routes (88.5067ms)
+✔ fresh migrations are repeatable and have checksums (5.023ms)
+✔ scrypt password hashes are salted and verify correctly (534.2486ms)
+✔ health endpoint and unauthenticated boundary (26.8368ms)
+✔ origin and CSRF checks reject mutations (52.4317ms)
+✔ tenant datasets and guessed IDs cannot cross organizations (78.6503ms)
+✔ RLS policies deny cross-tenant reads to a restricted DB role (26.6029ms)
+✔ composite foreign keys reject cross-tenant relationships (141.0324ms)
+✔ roles enforce module boundaries and field redaction (201.7536ms)
+✔ sales sees only assigned customers and cannot create stock (46.4812ms)
+✔ seeded operational data reconciles without invented revenue (99.3529ms)
+✔ unsupported and financially unauthorized questions fail closed (572.7735ms)
+✔ reconciliation failure blocks business answers (1126.4098ms)
+✔ CSV import validates atomically, attributes source and deduplicates replay (260.7227ms)
+✔ optimistic versions reject stale edits (141.4417ms)
+✔ allocation is atomic and rejects overselling (134.4609ms)
+✔ independent review rejects self approval and prevents stale execution (1101.9162ms)
+✔ fulfillment, invoice ledger and return form a consistent lifecycle (820.5815ms)
+✔ purchase receipt is transactional and cannot be repeated (118.9978ms)
+✔ platform administrator is never inferred from organization ownership (25.1654ms)
+✔ credentials never ship to browser and unavailable providers are explicit (71.6257ms)
+✔ expiry and trial entitlements are server enforced (64.7282ms)
+✔ registration, email verification, invitation and password reset work without hardcoded accounts (1042.5184ms)
+✔ dependent sales records, detail APIs and exports share ownership policies (431.0751ms)
+✔ source freshness cannot be renewed by questions, evaluation or export (2201.5269ms)
+✔ database date normalization supports exact due-date and overdue calculations (168.8475ms)
+✔ expired and canceled organizations can delete only their own confirmed data (1561.4666ms)
+✔ AI provider output is bounded to reviewed intents and falls back on invalid responses (21.5525ms)
+✔ question quota rejects requests before a configured provider can spend (93.9054ms)
+✔ billing checkout retries reuse one provider idempotency reservation (34.6185ms)
+✔ signed billing events are deduplicated and old events reconcile canonical cancellation (201.4689ms)
+✔ executed follow-up tasks preserve exposure until the delivery outcome and do not duplicate proposals (3558.9338ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47140.7013
